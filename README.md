@@ -1,10 +1,10 @@
 # CobbleTunes — Music Framework 🎵🎮
 
-![Version](https://img.shields.io/badge/version-1.1-blue)
+![Version](https://img.shields.io/badge/version-1.2-blue)
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A?logo=minecraft&logoColor=white)
 ![Fabric](https://img.shields.io/badge/Fabric-Loader%200.17.2%2B-DBB69B?logo=minecraft&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Fabric%20Language%20Kotlin-7F52FF?logo=kotlin&logoColor=white)
-![Cobblemon](https://img.shields.io/badge/Cobblemon-1.8.2-3E8E41)
+![Cobblemon](https://img.shields.io/badge/Cobblemon-1.8.4-3E8E41)
 ![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)
 ![Audio](https://img.shields.io/badge/audio-not%20included-lightgrey)
 
@@ -24,7 +24,7 @@ The mod ships the routing and playback system only. It does **not** include, dow
 
 The current source defines **441 sound events** across battle, Victory, Battle Tower, Game Corner, evolution, ambience, menu, and effects. The complete list is in [`SOUND_MANIFEST.md`](./SOUND_MANIFEST.md).
 
-This source targets **Cobblemon 1.8.2 on Minecraft 1.21.1**. The 1.8.2 compatibility update was checked against the upstream 1.8.1 → 1.8.2 changelog and source comparison; no breaking change was identified in the battle-side, Victory, capture, Alpha metadata, client battle synchronization, evolution, or `StructureStart` APIs used by CobbleTunes, so the existing routing code is retained. Cobblemon 1.8 Alpha Pokémon are detected from their synchronized `isAlpha` metadata and use a boss-like regional weighted soundtrack route. The complete Cobblemon 1.8 worldgen structure registry remains mapped: 32 registered Habitat Structure IDs, 29 ruin IDs, three Shipwreck Coves, and three fishing boats. These routes reuse existing CobbleTunes structure pools, except the six Gimmighoul towers which retain their dedicated spooky pool.
+This source targets **Cobblemon 1.8.4 on Minecraft 1.21.1**. The official 1.8.4 hotfix notes do not announce changes to the battle, Alpha, evolution, or worldgen APIs used by CobbleTunes. Existing gameplay and audio logic remain unchanged pending local compilation and runtime verification. Cobblemon 1.8 Alpha Pokémon are detected from their synchronized `isAlpha` metadata and use a boss-like regional weighted soundtrack route. The complete Cobblemon 1.8 worldgen structure registry remains mapped: 32 registered Habitat Structure IDs, 29 ruin IDs, three Shipwreck Coves, and three fishing boats. These routes reuse existing CobbleTunes structure pools, except the six Gimmighoul towers which retain their dedicated spooky pool.
 
 ### What it does
 
@@ -98,7 +98,7 @@ When a CobbleTunes server bridge is present, the client automatically stops its 
 - Fabric Loader `0.17.2+`
 - Fabric API `0.116.6+1.21.1`
 - Fabric Language Kotlin `1.13.6+`
-- Cobblemon `1.8.2`
+- Cobblemon `1.8.4`
 - Java `21`
 
 For multiplayer, installing CobbleTunes on the **client is enough** for the standalone experience on a public Cobblemon server. Installing the same CobbleTunes JAR on the server is optional and enables exact server-only structure/manual-zone routing and authoritative compatibility metadata for CobbleTunes clients. Players without CobbleTunes can still join because the server bridge registers no custom gameplay content and only sends CobbleTunes payloads to clients that advertise support.
@@ -114,6 +114,7 @@ Poké Center and Poké Mart music is **manual-zone-only**. Generated Center/Mart
 - **Cobblemon Raid Dens** — raid battles reuse the same regional weighted pools. Client-only mode can recognize the native tier battle sound; server-enhanced mode keeps the actor-backed Raid Dens metadata, raid ID/active raid map, and battle-marker fallbacks.
 - **Cobblemon Loot Menu** — post-battle Victory music while the loot screen is active.
 - **CobblemonAdditions / BCA structures** — maps the current `4.3.0` dark, default, fighting, fairy, and ice village variants into the existing small/mid/large pools, with the BCA Witch Hut reusing the Swamp Hut pool. Legacy generic BCA village IDs remain supported.
+- **Oh The Biomes We’ve Gone (BWG)** — optional biome ambience mapping to existing regional music pools; no added music files or required dependency.
 - **Terralith datapack** — maps all 26 structures referenced by the supplied Terralith structure sets into existing vanilla/BCA music pools.
 - **Repurposed Structures** — reuses the existing vanilla/BCA music pools for all 107 worldgen structure IDs present in `7.5.21+1.21.1`.
 - **Legendary Monuments (Cobbleverse/light build)** — targets the attached `LegendaryMonuments-Cobbleverse` build exactly: all 13 registered structures and its `distortion_world_biome` are mapped to existing CobbleTunes music. Full Legendary Monuments 8.1-only locations such as Plains of Death, Thalic structures, Dyna Plains, and the expanded monument set are intentionally not targeted until the Cobbleverse 1.8 migration.
@@ -180,7 +181,7 @@ Alpha victories and Alpha captures continue to use the normal regional **wild Vi
 
 #### RCT trainer roles and factions
 
-RCT integration is reflection-based. CobbleTunes reads the trainer ID and type when available, then classifies the encounter without making RCT a hard dependency. For the Cobblemon 1.8.2 development/runtime test environment, the compatible pair is **RCT Mod 0.19.2-beta + RCT API 0.16.2-beta**. The development build resolves those exact Fabric artifacts only for compilation/runtime testing; RCT remains optional for released CobbleTunes users.
+RCT integration is reflection-based. CobbleTunes reads the trainer ID and type when available, then classifies the encounter without making RCT a hard dependency. The previous Cobblemon 1.8.2 test environment used **RCT Mod 0.19.2-beta + RCT API 0.16.2-beta**; their compatibility with Cobblemon 1.8.4 still needs runtime validation. The development build resolves those exact Fabric artifacts only for compilation/runtime testing; RCT remains optional for released CobbleTunes users.
 
 Recognized role routes include:
 
@@ -302,7 +303,7 @@ Manual server zones use invisible vanilla marker entities with a default 12-bloc
 
 ### Ambience and structures
 
-Regional biome ambience is currently defined for Kanto, Johto, Hoenn, Sinnoh, and Unova. Tracks are mapped to vanilla and Terralith biome groups such as plains, forests, caves, oceans, mountains, snow, deserts, and volcanic areas.
+Regional biome ambience is currently defined for Kanto, Johto, Hoenn, Sinnoh, and Unova. Tracks are mapped to vanilla and Terralith biome groups such as plains, forests, caves, oceans, mountains, snow, deserts, and volcanic areas. **Oh The Biomes We’ve Gone** has optional client-side biome ID aliases to existing music groups, covering all 55 overworld biomes in its 1.21.1 registry without new audio files.
 
 Biome tracks use memory, rotation budgets, silence ranges, and transition debounce. Crossing a tiny biome does not immediately force a new track if the biome changes again during the debounce window. When a resolved biome is left, its current track is remembered for a random **3–6 minutes**. Returning before that timer expires keeps the remembered track, unless the player has already committed transitions through **3 other biomes**. Once either limit is reached, the biome picks a fresh track and avoids the previous one whenever that pool has another valid option.
 
@@ -397,7 +398,7 @@ O mod contém apenas a lógica de roteamento e reprodução. Ele **não** inclui
 
 O código atual define **441 eventos de som** entre batalhas, vitória, Battle Tower, Game Corner, evolução, ambientação, menu e efeitos. A lista completa está em [`SOUND_MANIFEST.md`](./SOUND_MANIFEST.md).
 
-Este código tem como alvo **Cobblemon 1.8.2 no Minecraft 1.21.1**. A atualização de compatibilidade 1.8.2 foi conferida contra o changelog e a comparação de código upstream de 1.8.1 → 1.8.2; nenhuma mudança incompatível foi identificada nas APIs de lados da batalha, Victory, captura, metadados Alpha, sincronização de batalha no cliente, evolução ou `StructureStart` usadas pelo CobbleTunes, então o roteamento existente foi mantido. Pokémon Alpha do Cobblemon 1.8 são detectados pelos metadados sincronizados `isAlpha` e usam uma rota regional ponderada semelhante à de Boss. O registro worldgen do Cobblemon 1.8 continua completamente mapeado: 32 IDs registrados de estruturas Habitat, 29 IDs de ruínas, três Shipwreck Coves e três barcos de pesca. Essas rotas reutilizam pools de estrutura já existentes, exceto pelas seis torres de Gimmighoul que mantêm seu pool sombrio dedicado.
+Este código tem como alvo **Cobblemon 1.8.4 no Minecraft 1.21.1**. As notas oficiais da atualização corretiva 1.8.4 não anunciam mudanças nas APIs de batalha, Alpha, evolução ou estruturas utilizadas pelo CobbleTunes. A lógica existente de jogo e áudio foi preservada, aguardando compilação e testes em jogo. Pokémon Alpha do Cobblemon 1.8 são detectados pelos metadados sincronizados `isAlpha` e usam uma rota regional ponderada semelhante à de Boss. O registro worldgen do Cobblemon 1.8 continua completamente mapeado: 32 IDs registrados de estruturas Habitat, 29 IDs de ruínas, três Shipwreck Coves e três barcos de pesca. Essas rotas reutilizam pools de estrutura já existentes, exceto pelas seis torres de Gimmighoul que mantêm seu pool sombrio dedicado.
 
 ### O que ele faz
 
@@ -471,7 +472,7 @@ Quando uma ponte de servidor do CobbleTunes está disponível, o cliente desativ
 - Fabric Loader `0.17.2+`
 - Fabric API `0.116.6+1.21.1`
 - Fabric Language Kotlin `1.13.6+`
-- Cobblemon `1.8.2`
+- Cobblemon `1.8.4`
 - Java `21`
 
 Em multiplayer, instalar o CobbleTunes **somente no cliente já é suficiente** para a experiência standalone em um servidor público de Cobblemon. Instalar o mesmo JAR do CobbleTunes no servidor é opcional e habilita roteamento exato de estruturas/zonas manuais e metadados autoritativos para clientes que também possuem o mod. Jogadores sem CobbleTunes continuam podendo entrar porque a ponte não registra conteúdo próprio de gameplay e só envia payloads para clientes que anunciam suporte.
@@ -487,6 +488,7 @@ Música de Poké Center e Poké Mart é **exclusiva de zonas manuais**. Centros/
 - **Cobblemon Raid Dens** — batalhas de raid reutilizam os mesmos pools regionais ponderados. O modo somente cliente pode reconhecer o som nativo do tier da raid; o modo com servidor mantém os fallbacks pelos metadados do Pokémon ligado ao actor, ID/mapa de raids ativas e marcador da batalha.
 - **Cobblemon Loot Menu** — ativa temas de vitória enquanto a tela de loot está aberta.
 - **CobblemonAdditions / estruturas BCA** — mapeia as variantes atuais `4.3.0` dark, default, fighting, fairy e ice para os pools pequenos, médios e grandes já existentes, e reutiliza o pool de Swamp Hut para a Witch Hut do BCA. Os IDs genéricos antigos continuam suportados.
+- **Oh The Biomes We’ve Gone (BWG)** — mapeamento opcional de biomas para os pools regionais existentes, sem novas músicas ou dependência obrigatória.
 - **Datapack Terralith** — mapeia todas as 26 estruturas referenciadas pelos structure sets fornecidos do Terralith para pools vanilla/BCA já existentes.
 - **Repurposed Structures** — reaproveita os pools vanilla/BCA existentes para todos os 107 IDs de estruturas de worldgen presentes na versão `7.5.21+1.21.1`.
 - **Legendary Monuments (versão Cobbleverse/light)** — suporta exatamente o `LegendaryMonuments-Cobbleverse` anexado: todas as 13 estruturas registradas e o bioma `distortion_world_biome` usam músicas já existentes. Locais exclusivos do Legendary Monuments 8.1 completo, como Plains of Death, estruturas Thalic, Dyna Plains e o conjunto expandido de monumentos, ficam intencionalmente fora desta versão até a migração do Cobbleverse para 1.8.
@@ -553,7 +555,7 @@ Vitórias e capturas de Alpha continuam usando o resolvedor regional normal de *
 
 #### Funções e facções do RCT
 
-A integração com RCT usa reflexão. O CobbleTunes lê ID e tipo do treinador quando disponíveis sem transformar o RCT em dependência obrigatória. Para o ambiente de desenvolvimento/teste em Cobblemon 1.8.2, o par compatível é **RCT Mod 0.19.2-beta + RCT API 0.16.2-beta**. O build de desenvolvimento resolve esses artefatos Fabric exatos apenas para compilação/testes de runtime; RCT continua opcional para usuários do CobbleTunes lançado.
+A integração com RCT usa reflexão. O CobbleTunes lê ID e tipo do treinador quando disponíveis sem transformar o RCT em dependência obrigatória. O ambiente de testes anterior em Cobblemon 1.8.2 utilizava **RCT Mod 0.19.2-beta + RCT API 0.16.2-beta**; a compatibilidade desse par com Cobblemon 1.8.4 ainda precisa de teste em jogo. O build de desenvolvimento resolve esses artefatos Fabric exatos apenas para compilação/testes de runtime; RCT continua opcional para usuários do CobbleTunes lançado.
 
 Rotas reconhecidas incluem:
 
@@ -675,7 +677,7 @@ As zonas manuais do servidor usam entidades vanilla `minecraft:marker` invisíve
 
 ### Ambientação e estruturas
 
-A ambientação regional por bioma está definida para Kanto, Johto, Hoenn, Sinnoh e Unova. As faixas são agrupadas entre biomas vanilla e Terralith como planícies, florestas, cavernas, oceanos, montanhas, neve, desertos e regiões vulcânicas.
+A ambientação regional por bioma está definida para Kanto, Johto, Hoenn, Sinnoh e Unova. As faixas são agrupadas entre biomas vanilla e Terralith como planícies, florestas, cavernas, oceanos, montanhas, neve, desertos e regiões vulcânicas. **Oh The Biomes We’ve Gone** possui aliases opcionais de IDs de biomas para os grupos musicais existentes, cobrindo os 55 biomas do Overworld registrados na versão 1.21.1, sem novos arquivos de áudio.
 
 As músicas de bioma usam memória, orçamento de rotação, intervalos de silêncio e debounce. Cruzar um bioma muito pequeno não força imediatamente uma nova música caso o bioma mude novamente durante a janela de debounce. Ao sair de um bioma resolvido, a música atual fica memorizada por **3–6 minutos** aleatórios. Voltar antes desse prazo mantém a música lembrada, a menos que o jogador já tenha confirmado transições por **3 outros biomas**. Quando qualquer um dos limites é atingido, o bioma escolhe uma nova música e evita repetir a anterior sempre que houver outra opção válida no pool.
 

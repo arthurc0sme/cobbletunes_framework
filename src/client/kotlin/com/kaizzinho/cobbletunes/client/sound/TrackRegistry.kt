@@ -334,6 +334,7 @@ object TrackRegistry {
         excludeTrackId: String? = null
     ): MusicTrack? {
         val pool = tracks[MusicContext.AMBIENCE].orEmpty()
+        val matchingBiomeId = BwgBiomeAliases.resolve(biomeId)
 
         fun pick(candidates: List<MusicTrack>): MusicTrack? {
             if (candidates.isEmpty()) return null
@@ -344,11 +345,11 @@ object TrackRegistry {
         }
 
         region?.let { r ->
-            pick(pool.filter { r in it.regions && biomeId in it.biomeKeys })
+            pick(pool.filter { r in it.regions && matchingBiomeId in it.biomeKeys })
                 ?.let { return it }
         }
 
-        pick(pool.filter { biomeId in it.biomeKeys })?.let { return it }
+        pick(pool.filter { matchingBiomeId in it.biomeKeys })?.let { return it }
 
         region?.let { r ->
             pick(pool.filter { r in it.regions && it.biomeKeys.isEmpty() })
